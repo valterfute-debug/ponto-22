@@ -1,0 +1,510 @@
+@font-face {
+  font-family: Track;
+  src: url(../assets/fonts/barlow-condensed-black-italic.ttf);
+}
+:root {
+  --gold: #ffcf14;
+  --chili: #ef3329;
+  --bg: #101010;
+}
+body,
+header,
+body header {
+  background: var(--bg);
+  color: #faf8f2;
+}
+header {
+  height: 88px;
+  border-bottom: 1px solid #ffffff26;
+}
+.logo {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  display: block;
+  overflow: hidden;
+}
+.logo img {
+  width: 104%;
+  height: 104%;
+  margin: -2%;
+  display: block;
+  border-radius: 50%;
+}
+nav a:hover {
+  color: var(--gold);
+}
+.btn,
+#float {
+  border-radius: 6px;
+  background: var(--gold);
+  color: #101010;
+}
+.btn:hover {
+  color: black;
+  background: #ffdc46;
+  transform: translateY(-2px);
+}
+#basket {
+  background: #191919;
+  color: white;
+  border: 1px solid #666;
+}
+#count {
+  background: var(--gold);
+  color: #111;
+}
+.hero {
+  height: clamp(540px, 43vw, 785px);
+  padding-inline: 6.5vw;
+  align-items: center;
+  position: relative;
+}
+.hero .copy22 {
+  z-index: 1;
+  pointer-events: none;
+}
+.copy22 .actions {
+  pointer-events: auto;
+  width: fit-content;
+}
+.hero .label {
+  color: var(--gold);
+  font: 700 13px Arial;
+  letter-spacing: 2.5px;
+}
+.hero .label svg {
+  color: var(--chili);
+}
+h1,
+h2,
+h3,
+.top h2,
+.pix strong,
+.caption22 strong {
+  font-family: Track, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+.hero h1 {
+  font-size: clamp(84px, 9.65vw, 178px);
+  line-height: 0.85;
+  margin: 20px 0;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+  color: #fff;
+}
+.hero h1 span {
+  color: var(--gold);
+}
+.hero h1 span svg {
+  height: 14%;
+  bottom: -14%;
+  fill: var(--chili);
+  animation: swipe22 0.75s both;
+}
+@keyframes swipe22 {
+  from {
+    clip-path: inset(0 99% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.hero p {
+  color: #eee;
+  margin: 34px 0 24px;
+  font-size: 17px;
+}
+.actions a {
+  border-bottom: 1px solid #888;
+  padding: 7px 0;
+}
+.shots {
+  position: absolute;
+  inset: 0 0 0 37%;
+  overflow: hidden;
+  z-index: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.shots:active {
+  cursor: grabbing;
+}
+.shots #photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: 50% 62%;
+  pointer-events: none;
+  z-index: 0;
+  scale: 1.045;
+  transition: translate 0.42s ease-out;
+}
+.shots:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, #101010a6 13%, transparent 44%),
+    linear-gradient(0deg, #000b, transparent 34%);
+  pointer-events: none;
+}
+.controls {
+  z-index: 2;
+  right: 6.5vw;
+  bottom: 28px;
+}
+.controls button {
+  background: #161616aa;
+  border: 1px solid #ffffffb5;
+}
+.controls #pick {
+  width: auto;
+  border: 0;
+  background: none;
+  font: 26px Track;
+  text-transform: uppercase;
+  border-radius: 0;
+  display: block;
+  padding-inline: 6px;
+}
+.controls #pick:hover {
+  color: var(--gold);
+}
+.controls b {
+  letter-spacing: 0;
+  font: 13px monospace;
+  color: #fff;
+}
+.controls b:empty {
+  display: none;
+}
+.quick {
+  background: var(--gold);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: 20px;
+  gap: 0;
+  color: #131313;
+}
+.quick button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 3px 3vw;
+  border-left: 1px solid #16161655;
+}
+.quick button:first-child {
+  padding-left: 0;
+  border: none;
+}
+.quick button:last-child {
+  padding-right: 0;
+}
+.quick span {
+  font: clamp(22px, 2.4vw, 46px) / 1.1 Track;
+  text-transform: uppercase;
+}
+.quick small {
+  display: block;
+  font: bold 12px Arial;
+  color: #382e0c;
+  margin-top: 4px;
+  text-transform: none;
+}
+.quick i {
+  font: 26px Arial;
+  transition: 0.24s;
+}
+.quick button:hover i {
+  transform: rotate(90deg) scale(1.25);
+}
+.quick button:hover span {
+  color: #9c130e;
+}
+#menu {
+  background: #f6f4ee;
+  color: #181715;
+  padding-block: 52px;
+}
+#menu h2 {
+  font-size: clamp(48px, 5.2vw, 100px);
+}
+#filters button,
+#more,
+.pair button {
+  border-radius: 5px;
+}
+#filters button[aria-pressed="true"],
+.pair button[aria-pressed="true"] {
+  background: #171717;
+  color: white;
+}
+#list {
+  column-gap: 4vw;
+  row-gap: 0;
+}
+.food,
+.food:hover {
+  border: 0;
+  border-bottom: 1px solid #bab6ab;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  transform: none;
+  padding: 24px 0;
+}
+.food:hover strong {
+  color: #ae1b13;
+}
+.food img {
+  display: none;
+}
+.food strong {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.food small {
+  font-size: 15px;
+}
+.food i {
+  background: var(--gold);
+  color: black;
+}
+.food:hover i {
+  background: #191919;
+  color: white;
+}
+#goti {
+  background: #b42119;
+}
+#goti h2 {
+  color: #fff;
+}
+#local {
+  background: var(--bg);
+}
+dialog.studio,
+#oven {
+  border-radius: 10px;
+}
+#oven {
+  background: radial-gradient(ellipse, #43342a, #111 80%);
+}
+.caption22 strong {
+  font-size: 20px;
+}
+.ovenBar button {
+  background: #191919;
+}
+.social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+}
+.social a {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+.social img {
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+.social a:hover img {
+  transform: scale(1.06);
+}
+.social span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 60px 18px 15px;
+  background: linear-gradient(transparent, #000d);
+  font: 26px Track;
+  text-transform: uppercase;
+}
+#rede {
+  padding-block: 52px 0;
+}
+#rede h2 {
+  font-size: 40px;
+}
+.social a:first-child img {
+  object-position: 50% 60%;
+}
+#stamp22 {
+  position: absolute;
+  z-index: 9;
+  right: 58px;
+  top: 17px;
+  transform: rotate(-5deg);
+  font: bold 15px monospace;
+  border: 3px double #ae2216;
+  color: #ae2216;
+  background: #fffaf0;
+  padding: 6px 12px;
+}
+@media (max-width: 850px) {
+  header {
+    height: 72px;
+  }
+  .hero {
+    padding-top: 0;
+    height: 475px;
+  }
+  .hero .actions {
+    gap: 14px;
+  }
+  .hero h1 {
+    font-size: 10vw;
+  }
+  .actions .btn {
+    font-size: 14px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls #pick {
+    font-size: 21px;
+  }
+  .quick small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 710px) {
+  .hero {
+    display: block;
+    height: auto;
+    padding: 32px 5% 0;
+  }
+  .hero .copy22 {
+    position: relative;
+  }
+  .hero h1 {
+    font-size: min(17vw, 94px);
+    margin: 16px 0;
+    line-height: 0.87;
+  }
+  .hero .label {
+    font-size: 11px;
+  }
+  .hero p {
+    font-size: 15px;
+    margin: 23px 0 16px;
+  }
+  .hero .actions {
+    gap: 17px;
+    font-size: 14px;
+  }
+  .hero .actions .btn {
+    padding: 13px 14px;
+  }
+  .shots {
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    height: min(78vw, 365px);
+    margin: -12px -5vw 0;
+  }
+  .shots:after {
+    background: linear-gradient(
+      var(--bg),
+      transparent 22%,
+      transparent 57%,
+      #000c
+    );
+  }
+  .controls {
+    right: 5%;
+    left: 5%;
+    bottom: 14px;
+  }
+  .controls button {
+    width: 39px;
+    height: 39px;
+  }
+  .controls #pick {
+    padding: 0;
+    margin-right: auto;
+  }
+  .quick {
+    grid-template-columns: 1fr;
+    padding-block: 5px;
+  }
+  .quick button,
+  .quick button:first-child {
+    padding: 11px 0;
+    border: 0;
+    border-bottom: 1px solid #15151540;
+  }
+  .quick button:last-child {
+    border: none;
+  }
+  .quick button span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .quick small {
+    margin: 0;
+    font-size: 12px;
+  }
+  .quick i {
+    font-size: 20px;
+  }
+  #menu {
+    padding-block: 36px;
+  }
+  #rede {
+    padding-top: 38px;
+  }
+  .social {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .social a {
+    flex: 0 0 74%;
+    scroll-snap-align: start;
+  }
+  .social span {
+    font-size: 21px;
+  }
+  .food {
+    padding: 17px 0;
+  }
+  .food strong {
+    font-size: 20px;
+  }
+  #stamp22 {
+    top: 58px;
+    right: 12px;
+  }
+  .caption22 strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .actions svg {
+    display: none;
+  }
+  .hero .actions,
+  .hero .actions .btn {
+    font-size: 12px;
+  }
+  .controls b {
+    display: none;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+}
