@@ -223,3 +223,22 @@ dialog.studio {
   max-width: 100%;
   object-fit: contain;
 }
+#oven .model:not(.flat) {
+  height: 86%;
+  max-height: 86%;
+  width: 100%;
+  translate: 0 -1.5%;
+}
+@media (max-width: 740px) {
+  .studio #oven {
+    height: clamp(228px, 36dvh, 340px);
+  }
+  #oven .model:not(.flat) {
+    max-height: 80%;
+  }
+}
+@media (max-height: 580px) {
+  .studio #oven {
+    height: 220px;
+  }
+}

@@ -136,6 +136,7 @@ function change(j, d) {
   }
 }
 function configure(a, half = null, j = -1) {
+  pizzaView.reset();
   edit = j;
   current =
     j < 0

@@ -42,3 +42,5 @@ git push origin refs/remotes/origin/main:refs/heads/gh-pages
 Se as branches divergirem, revise os commits antes de prosseguir. Não force a atualização. Acompanhe **pages build and deployment** em [Actions](https://github.com/valterfute-debug/ponto-22/actions). Confirme que a [página pública](https://valterfute-debug.github.io/ponto-22/) carrega imagens, estilos e scripts em seu subdiretório.
 
 Para reverter uma alteração, use `git revert` com o identificador do commit em `main`. Revise e teste o resultado antes de repetir a publicação.
+
+Para verificar o WebGL no Chromium, execute também `python tests/test_3d.py`. O teste acompanha as posições dos ingredientes ao trocar a metade direita e verifica que o modo de movimento reduzido pula a queda.

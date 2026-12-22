@@ -5,6 +5,53 @@ const pizzaView = (() => {
     face = document.createElement("canvas"),
     ctx = face.getContext("2d");
   face.width = face.height = 1024;
+  let toppings;
+  const baked = new Image();
+  baked.onload = () => {
+    if (gpu && q("#oven") && dialog.open) {
+      paint(current.a, current.half);
+      tex.needsUpdate = true;
+      render();
+    }
+  };
+  if (location.protocol !== "file:") baked.src = "assets/images/massa.webp";
+  function bakedBase(a, b) {
+    if (!baked.naturalWidth) return false;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 0, 512, 0, tau);
+    ctx.clip();
+    ctx.drawImage(baked, -531, -531, 1062, 1062);
+    ctx.restore();
+    for (const [id, side] of b === null
+      ? [[a, 0]]
+      : [
+          [a, -1],
+          [b, 1],
+        ]) {
+      if (items[id].cat !== "Doces") continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, 443, 0, tau);
+      ctx.clip();
+      if (side) {
+        ctx.beginPath();
+        ctx.rect(side < 0 ? -512 : 0, -512, 512, 1024);
+        ctx.clip();
+      }
+      ctx.fillStyle =
+        id === 25 || id === 26 ? "#ffedb7" : id === 28 ? "#c37b42" : "#4a2115";
+      ctx.fillRect(-450, -450, 900, 900);
+      ctx.globalAlpha = 0.11;
+      ctx.drawImage(baked, -531, -531, 1062, 1062);
+      ctx.restore();
+    }
+    if (b !== null) {
+      ctx.fillStyle = "#41180b88";
+      ctx.fillRect(-2, -441, 4, 882);
+    }
+    return true;
+  }
   let gpu,
     scene,
     cam,
@@ -216,7 +263,10 @@ const pizzaView = (() => {
         ),
       );
     ctx.shadowBlur = ctx.shadowOffsetY = 0;
-    if (item.custom && !has("oregano")) return;
+    if (item.custom && !has("oregano")) {
+      ctx.restore();
+      return;
+    }
     if (!sweet || id === 27 || id === 25)
       scatter(id === 27 ? 3000 : 610, 426, () =>
         dot(
@@ -233,6 +283,7 @@ const pizzaView = (() => {
     seed = 22;
     ctx.setTransform(1, 0, 0, 1, 512, 512);
     ctx.clearRect(-512, -512, 1024, 1024);
+    if (gpu && bakedBase(a, b)) return;
     const grad = ctx.createRadialGradient(0, 0, 434, 0, 0, 512);
     ["#873311", "#e38129", "#ffbe60", "#e79239", "#8f3712"].forEach((c, i) =>
       grad.addColorStop(i / 4, c),
@@ -247,6 +298,10 @@ const pizzaView = (() => {
         1 + Math.pow(rnd(), 6) * 12,
         rnd() < 0.6 ? "#74300c42" : "#ffda8252",
       );
+    }
+    if (gpu) {
+      dot(0, 0, 443, "#ffc576");
+      return;
     }
     sauce(a, b === null ? 0 : -1);
     if (b !== null) {
@@ -278,7 +333,7 @@ const pizzaView = (() => {
         y = p.getY(i),
         r = Math.hypot(x, y),
         a = Math.atan2(y, x),
-        rim = Math.exp(-(((r - 0.931) / 0.052) ** 2));
+        rim = Math.exp(-(((r - 0.945) / 0.051) ** 2));
       const f =
         1 +
         Math.pow(r, 6) * (0.005 * Math.sin(7 * a) + 0.004 * Math.sin(17 * a));
@@ -287,7 +342,7 @@ const pizzaView = (() => {
         x * f,
         y * f,
         0.045 +
-          (0.095 + 0.014 * Math.sin(a * 19)) * rim +
+          (0.088 + 0.018 * Math.sin(a * 19) + 0.013 * Math.cos(a * 31)) * rim +
           0.006 * Math.sin(x * 46) * Math.cos(y * 34),
       );
     }
@@ -302,15 +357,16 @@ const pizzaView = (() => {
     );
     group.add(top);
     const base = new T.Mesh(
-      new T.CylinderGeometry(0.995, 0.97, 0.128, 144),
-      new T.MeshStandardMaterial({ color: 0xcc6821 }),
+      new T.CylinderGeometry(0.983, 0.94, 0.097, 144),
+      new T.MeshStandardMaterial({ color: 0xbb652c, map: tex }),
     );
     base.rotation.x = Math.PI / 2;
-    base.position.z = -0.056;
+    base.position.z = -0.018;
     group.add(base);
-    const light = new T.DirectionalLight(0xfff5df, 2.05);
+    const light = new T.DirectionalLight(0xfff5df, 1.91);
     light.position.set(-3, 5, 6);
-    scene.add(light, new T.AmbientLight(0xffffff, 1.62));
+    toppings = createToppings(group, render, reduced);
+    scene.add(light, new T.AmbientLight(0xffffff, 1.52));
   }
   function render() {
     if (gpu) {
@@ -340,12 +396,6 @@ const pizzaView = (() => {
       current.parts,
       current.extra,
     ]);
-    if (last !== key) {
-      paint(current.a, current.half);
-      last = key;
-      turn = 0;
-      tilt = 0.61;
-    }
     if (!active) {
       active = true;
       try {
@@ -354,8 +404,12 @@ const pizzaView = (() => {
         gpu = null;
       }
     }
+    if (last !== key) {
+      paint(current.a, current.half);
+      last = key;
+    }
     if (!gpu) box.querySelector(".ovenBar span").textContent = "PRÉVIA 2D";
-    if (tex) {
+    if (tex && gpu) {
       tex.needsUpdate = true;
       const p = top.geometry.attributes.position,
         uv = top.geometry.attributes.uv,
@@ -368,8 +422,8 @@ const pizzaView = (() => {
         p.setZ(
           i,
           0.05 +
-            0.013 * Math.sin(63 * x) * Math.cos(51 * y) +
-            (0.013 * pixels[k + 1]) / 255,
+            0.005 * Math.sin(63 * x) * Math.cos(51 * y) +
+            (0.008 * pixels[k + 1]) / 255,
         );
       }
       p.needsUpdate = true;
@@ -378,7 +432,8 @@ const pizzaView = (() => {
     zoom = (current.size === "g" ? 1 : 0.76) * (tilt > 0.45 ? 1.09 : 0.94);
     const el = gpu ? canvas : face;
     el.className = gpu ? "model" : "model flat";
-    box.prepend(el);
+    if (el.parentElement !== box) box.prepend(el);
+    if (gpu) toppings.compose();
     render();
     let start = null;
     el.onpointerdown = (e) => {
@@ -420,14 +475,15 @@ const pizzaView = (() => {
         turn - Math.atan2(Math.sin(turn), Math.cos(turn)),
         tilt > 0.3 ? 0.16 : 0.72,
       );
-    if (!reduced.matches)
-      el.animate(
-        [
-          { opacity: 0.65, scale: 0.9 },
-          { opacity: 1, scale: 1 },
-        ],
-        { duration: 280 },
-      );
+    if (!gpu && !reduced.matches)
+      el.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 220 });
   }
-  return { mount };
+  function reset() {
+    toppings?.reset();
+    turn = 0;
+    tilt = 0.61;
+    last = "";
+  }
+  dialog.addEventListener("close", reset);
+  return { mount, reset };
 })();

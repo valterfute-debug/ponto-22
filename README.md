@@ -43,6 +43,7 @@ Abra [localhost:8000](http://127.0.0.1:8000/). As dependências de testes são o
 | [js/cardapio.js](js/cardapio.js) | Sabores, ingredientes e preços em centavos |
 | [js/escolhas.js](js/escolhas.js) | Favoritos, ingredientes e adicionais |
 | [js/loja.js](js/loja.js) | Busca, personalização, regras de preço e carrinho |
+| [js/coberturas.js](js/coberturas.js) | Ingredientes em 3D, sombras, trajetórias e pouso por metade |
 | [js/pizza-3d.js](js/pizza-3d.js) | Massa, cobertura ilustrativa, câmera e gestos |
 | [js/checkout.js](js/checkout.js) | Validação dos campos, taxa e simulação do pedido |
 | [assets](assets/) | Imagens, fontes e QR ilustrativo |
