@@ -15,6 +15,7 @@ Vitrine interativa da Ponto 22 em Itapira, SP. Escolha um sabor, gire a pizza em
 ## Experiência
 
 - **Cardápio** com 35 sabores de pizza, 29 bebidas, favoritos locais, busca e ordenação por preço ou nome.
+- **Bebidas em 3D** com copo já servido, giro por arraste e animação opcional. O cliente pode adicionar a bebida durante a animação.
 - **Monte sua Pizza** com uma a cinco escolhas entre 18 ingredientes. A seleção atualiza a cobertura ilustrativa. Os sabores prontos têm adicionais de acordo com o tamanho e o produto.
 - **Fonte** · [Agilizaê](https://ponto22.agilizae.com.br/home), consulta de 22/12/2026. O catálogo é uma fotografia da oferta e não sincroniza estoque automaticamente.
 - **Montador** com tamanhos grande e broto, giro por toque ou mouse e alternativa 2D quando o WebGL está indisponível.
@@ -45,6 +46,7 @@ Abra [localhost:8000](http://127.0.0.1:8000/). As dependências de testes são o
 | [js/loja.js](js/loja.js) | Busca, personalização, regras de preço e carrinho |
 | [js/coberturas.js](js/coberturas.js) | Ingredientes em 3D, sombras, trajetórias e pouso por metade |
 | [js/pizza-3d.js](js/pizza-3d.js) | Massa, cobertura ilustrativa, câmera e gestos |
+| [js/bebidas.js](js/bebidas.js) e [css/bebidas.css](css/bebidas.css) | Modelos, rótulos, líquido, gestos e alternativa estática |
 | [js/checkout.js](js/checkout.js) | Validação dos campos, taxa e simulação do pedido |
 | [assets](assets/) | Imagens, fontes e QR ilustrativo |
 | [vendor](vendor/) | Three.js e licença MIT |
@@ -53,3 +55,5 @@ Abra [localhost:8000](http://127.0.0.1:8000/). As dependências de testes são o
 ## Créditos
 
 Marca e fotos de referência da [Ponto 22](https://www.instagram.com/ponto_22oficial/). O crédito do retrato de Yuri22 está na seção dedicada a ele no site. As ilustrações do montador são aproximações dos ingredientes. As fontes Anton e Barlow Condensed acompanham suas [licenças](assets/fonts/). Consulte os respectivos titulares antes de reutilizar as imagens ou a marca.
+
+Consulte as [fontes dos rótulos e instruções de manutenção](docs/bebidas.md). As embalagens são ilustrativas.

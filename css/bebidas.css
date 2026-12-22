@@ -1,0 +1,55 @@
+.food .miniDrink {
+  width: 31px;
+  flex: none;
+  margin-right: 10px;
+  filter: drop-shadow(1px 3px 2px #0003);
+}
+.food:has(.miniDrink) span {
+  flex: 1;
+}
+#bar22 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 50% 66%, #513429, #191618 70%);
+  color: white;
+  margin: 8px 0 12px;
+  isolation: isolate;
+}
+#bar22 canvas {
+  width: 100%;
+  height: clamp(185px, 34dvh, 302px);
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#bar22 canvas:active {
+  cursor: grabbing;
+}
+#bar22 footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 10px;
+  gap: 4px;
+  background: none;
+  position: static;
+}
+#bar22 footer span {
+  font: 600 11px Arial;
+  color: #fff8ec;
+}
+#bar22 footer button {
+  padding: 8px 12px;
+  background: #ffd21c;
+  color: #171410;
+  border: none;
+  font: bold 13px Arial;
+  border-radius: 8px;
+  min-height: 36px;
+}
+#bar22 .still {
+  display: block;
+  width: 94px;
+  margin: 20px auto;
+}

@@ -68,7 +68,7 @@ function catalog() {
               .filter(Boolean)
               .join(" · ")
           : money(x.g);
-        return `<div class="choice22" style="--delay:${Math.min(i, 5) * 35}ms"><button class="food" data-id="${x.id}"><span><strong>${x.name}</strong><small>${x.desc || x.details || x.cat}</small><b>${price}</b></span><i aria-hidden="true">+</i></button><button class="star22" data-star="${x.id}" aria-label="Favoritar ${x.name}" aria-pressed="${saved22.has(x.id)}">${saved22.has(x.id) ? "♥" : "♡"}</button></div>`;
+        return `<div class="choice22" style="--delay:${Math.min(i, 5) * 35}ms"><button class="food" data-id="${x.id}">${bar22.icon(x)}<span><strong>${x.name}</strong><small>${x.desc || x.details || x.cat}</small><b>${price}</b></span><i aria-hidden="true">+</i></button><button class="star22" data-star="${x.id}" aria-label="Favoritar ${x.name}" aria-pressed="${saved22.has(x.id)}">${saved22.has(x.id) ? "♥" : "♡"}</button></div>`;
       })
       .join("") ||
     "<p>" +
@@ -129,6 +129,11 @@ function step(n, j) {
 function change(j, d) {
   if (j < 0) {
     current.n += d;
+    if (q("#bar22")) {
+      q("#inside .step").outerHTML = step(current.n, -1);
+      q("#bottom .btn").textContent = (edit < 0 ? "Adicionar" : "Salvar") + " • " + money(unit(current) * current.n);
+      return;
+    }
     renderPizzaForm(false);
   } else {
     cart[j].n += d;
@@ -189,7 +194,7 @@ function renderPizzaForm(reset) {
 <small>${!g ? "A broto aceita um sabor." : mix ? "Vale o preço do sabor mais caro. Pode misturar doce e salgada." : "Escolha um sabor ou divida em duas metades."}</small>
 ${(mix ? ["a", "half"] : ["a"]).map((k, j) => `<label for="${k}">${mix ? (j ? "Segunda metade" : "Primeira metade") : "Sabor"}</label><select id="${k}" onchange="if(current.extra)delete current.extra['${k}'];current['${k}']=+this.value;renderPizzaForm(false)">${options(k, k === "a" ? x.half : x.a)}</select><small>${g ? items[x[k]].desc : items[x[k]].bDesc}</small>${extrasForm(x, k)}`).join("")}`
         }`
-      : "") +
+      : bar22.panel(t)) +
       '<label for="note">Observação (opcional)</label><input id="note" maxlength="140" placeholder="' +
       (t.pizza || t.custom ? "Ex. sem cebola" : "Ex. bem gelada") +
       '">' +
@@ -202,6 +207,7 @@ ${(mix ? ["a", "half"] : ["a"]).map((k, j) => `<label for="${k}">${mix ? (j ? "S
     reset,
   );
   if (t.pizza) pizzaView.mount();
+  if (!t.pizza && !t.custom) bar22.mount(t);
   bind22();
   q("#note").value = x.note;
   q("#note").oninput = (e) => (x.note = e.target.value);

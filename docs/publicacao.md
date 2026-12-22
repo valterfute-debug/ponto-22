@@ -13,6 +13,8 @@ python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
 python tests/test_site.py
 python tests/test_catalogo.py
+python tests/test_3d.py
+python tests/test_bebidas.py
 ```
 
 No PowerShell, use `.\.venv\Scripts\Activate.ps1` para ativar o ambiente. A variável opcional `CHROME_BIN` indica o executável de um Chromium já instalado. Defina `SITE_URL` para testar a versão hospedada em vez do arquivo local.
@@ -44,3 +46,5 @@ Se as branches divergirem, revise os commits antes de prosseguir. Não force a a
 Para reverter uma alteração, use `git revert` com o identificador do commit em `main`. Revise e teste o resultado antes de repetir a publicação.
 
 Para verificar o WebGL no Chromium, execute também `python tests/test_3d.py`. O teste acompanha as posições dos ingredientes ao trocar a metade direita e verifica que o modo de movimento reduzido pula a queda.
+
+O [teste de bebidas](../tests/test_bebidas.py) verifica a ilustração estática sem WebGL em 360 px e a compra em 390 e 1366 px. Confere se o copo abre pronto, se a quantidade preserva a cena e a observação e se o carrinho aceita o pedido durante a animação.
