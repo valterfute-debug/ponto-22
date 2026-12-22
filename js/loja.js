@@ -7,6 +7,10 @@ const dialog = q("dialog"),
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase();
+q("#order22").onchange = (e) => {
+  sorting22 = e.target.value;
+  catalog();
+};
 let cat = "Todas",
   limit = 6,
   cart = [],
@@ -25,7 +29,8 @@ try {
 } catch {
   cart = [];
 }
-const unit = (x) => Math.max(items[x.a][x.size], items[x.half]?.g || 0),
+const unit = (x) =>
+    Math.max(items[x.a][x.size], items[x.half]?.g || 0) + extrasValue(x),
   total = () => cart.reduce((s, x) => s + unit(x) * x.n, 0);
 function refresh() {
   try {
@@ -38,20 +43,50 @@ function refresh() {
 function catalog() {
   let result = items.filter(
     (x) =>
-      (cat === "Todas" || x.cat === cat) &&
-      norm(x.name + " " + x.desc).includes(norm(q("#search").value.trim())),
+      (cat === "Todas" ||
+        x.cat === cat ||
+        (cat === "Favoritos" && saved22.has(x.id))) &&
+      norm([x.name, x.desc, x.details, x.bDesc, x.cat].join(" ")).includes(
+        norm(q("#search").value.trim()),
+      ),
   );
+  const minPrice = (x) => Math.min(x.g || Infinity, x.b || Infinity);
+  if (sorting22 === "price") result.sort((a, b) => minPrice(a) - minPrice(b));
+  if (sorting22 === "name")
+    result.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  q("#matches22").textContent =
+    result.length + " " + (result.length === 1 ? "opção" : "opções");
   list.innerHTML =
     result
       .slice(0, limit)
-      .map(
-        (x) =>
-          `<button class="food" data-id="${x.id}">${[2, 3].includes(x.id) ? '<img alt="" src="' + imgs22[x.id === 2 ? 0 : 2] + '">' : ""}<span><strong>${x.name}</strong><small>${x.desc}</small><b>${x.b && x.g ? "A partir de " : x.b ? "Broto · " : x.desc ? "Grande · " : ""}${money(x.b || x.g)}</b></span><i aria-hidden="true">+</i></button>`,
-      )
+      .map((x, i) => {
+        const price = x.pizza
+          ? [
+              x.g ? "Grande " + money(x.g) : "",
+              x.b ? "Broto " + money(x.b) : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : money(x.g);
+        return `<div class="choice22" style="--delay:${Math.min(i, 5) * 35}ms"><button class="food" data-id="${x.id}"><span><strong>${x.name}</strong><small>${x.desc || x.details || x.cat}</small><b>${price}</b></span><i aria-hidden="true">+</i></button><button class="star22" data-star="${x.id}" aria-label="Favoritar ${x.name}" aria-pressed="${saved22.has(x.id)}">${saved22.has(x.id) ? "♥" : "♡"}</button></div>`;
+      })
       .join("") ||
-    "<p>Nenhum item encontrado. Tente outro nome ou categoria.</p>";
+    "<p>" +
+      (cat === "Favoritos" && !saved22.size
+        ? "Toque no coração ao lado de um item para salvá-lo aqui."
+        : "Nenhum item encontrado. Tente outro nome ou categoria.") +
+      "</p>";
   q("#more").hidden = result.length <= limit;
-  q("#filters").innerHTML = ["Todas", "Salgadas", "Doces", "Bebidas"]
+  q("#filters").innerHTML = [
+    "Todas",
+    "Salgadas",
+    "Doces",
+    "Águas e Refrigerantes",
+    "Suco Natural 500ml",
+    "Cervejas",
+    "Gin Tanqueray",
+    "Favoritos",
+  ]
     .map((c) => '<button aria-pressed="' + (cat === c) + '">' + c + "</button>")
     .join("");
 }
@@ -73,7 +108,8 @@ q("#more").onclick = () => {
 };
 list.onclick = (e) => {
   let b = e.target.closest("button");
-  if (b) configure(+b.dataset.id);
+  if (b?.dataset.star != null) favorite22(+b.dataset.star);
+  else if (b) configure(+b.dataset.id);
 };
 function panel(title, content, bottom, reset = true) {
   dialog.classList.toggle("studio", content.includes('id="oven"'));
@@ -103,13 +139,21 @@ function configure(a, half = null, j = -1) {
   edit = j;
   current =
     j < 0
-      ? { a, half, n: 1, size: items[a].g ? "g" : "b", note: "" }
-      : { ...cart[j] };
+      ? {
+          a,
+          half,
+          n: 1,
+          parts: [],
+          extra: {},
+          size: items[a].g ? "g" : "b",
+          note: "",
+        }
+      : JSON.parse(JSON.stringify(cart[j]));
   renderPizzaForm(true);
 }
 function options(k, skip) {
   return items
-    .filter((t) => t.desc && t[current.size] && t.id !== skip)
+    .filter((t) => t.pizza && t[current.size] && t.id !== skip)
     .map(
       (t) =>
         `<option value="${t.id}" ${t.id === current[k] ? "selected" : ""}>${t.name} · ${money(t[current.size])}</option>`,
@@ -117,11 +161,13 @@ function options(k, skip) {
     .join("");
 }
 function choose(size) {
+  if (current.size !== size) current.extra = {};
   current.size = size;
   if (size === "b") current.half = null;
   renderPizzaForm(false);
 }
 function halves(on) {
+  if (!on && current.extra) delete current.extra.half;
   current.half = on ? (current.half ?? (current.a === 0 ? 1 : 0)) : null;
   renderPizzaForm(false);
 }
@@ -131,16 +177,20 @@ function renderPizzaForm(reset) {
     mix = x.half !== null,
     g = x.size === "g";
   panel(
-    t.desc ? "Monte sua pizza" : t.name,
-    (t.desc
+    t.pizza || t.custom ? "Monte sua pizza" : t.name,
+    (t.pizza || t.custom
       ? `
-<section id="oven" aria-label="Pizza ilustrativa em 3D"><div class="ovenBar"><span>PRÉVIA 3D</span><button id="rotate22" aria-label="Girar pizza">↻ Girar</button><button id="angle22">Inclinar</button></div><div class="caption22"><strong>${t.name}${mix ? " + " + items[x.half].name : ""}</strong><span>Arraste para girar · Imagem ilustrativa</span></div></section><div class="settings22"><div class="pair"><button aria-pressed="${g}" onclick="choose('g')" ${!t.g ? "disabled" : ""}>Grande</button><button aria-pressed="${!g}" onclick="choose('b')" ${!t.b ? "disabled" : ""}>Broto</button></div>
+<section id="oven" aria-label="Pizza ilustrativa em 3D"><div class="ovenBar"><span>PRÉVIA 3D</span><button id="rotate22" aria-label="Girar pizza">↻ Girar</button><button id="angle22">Inclinar</button></div><div class="caption22"><strong>${t.name}${mix ? " + " + items[x.half].name : ""}</strong><span>Arraste para girar · Imagem ilustrativa</span></div></section><div class="settings22">${
+          t.custom
+            ? ingredientForm(x)
+            : `<div class="pair"><button aria-pressed="${g}" onclick="choose('g')" ${!t.g ? "disabled" : ""}>Grande</button><button aria-pressed="${!g}" onclick="choose('b')" ${!t.b ? "disabled" : ""}>Broto</button></div>
 <div class="pair"><button aria-pressed="${!mix}" onclick="halves(false)">Inteira</button><button aria-pressed="${mix}" onclick="halves(true)" ${!g ? "disabled" : ""}>2 sabores</button></div>
 <small>${!g ? "A broto aceita um sabor." : mix ? "Vale o preço do sabor mais caro. Pode misturar doce e salgada." : "Escolha um sabor ou divida em duas metades."}</small>
-${(mix ? ["a", "half"] : ["a"]).map((k, j) => `<label for="${k}">${mix ? (j ? "Segunda metade" : "Primeira metade") : "Sabor"}</label><select id="${k}" onchange="current['${k}']=+this.value;renderPizzaForm(false)">${options(k, k === "a" ? x.half : x.a)}</select><small>${items[x[k]].desc}</small>`).join("")}`
+${(mix ? ["a", "half"] : ["a"]).map((k, j) => `<label for="${k}">${mix ? (j ? "Segunda metade" : "Primeira metade") : "Sabor"}</label><select id="${k}" onchange="if(current.extra)delete current.extra['${k}'];current['${k}']=+this.value;renderPizzaForm(false)">${options(k, k === "a" ? x.half : x.a)}</select><small>${g ? items[x[k]].desc : items[x[k]].bDesc}</small>${extrasForm(x, k)}`).join("")}`
+        }`
       : "") +
       '<label for="note">Observação (opcional)</label><input id="note" maxlength="140" placeholder="' +
-      (t.desc ? "Ex. sem cebola" : "Ex. bem gelada") +
+      (t.pizza || t.custom ? "Ex. sem cebola" : "Ex. bem gelada") +
       '">' +
       step(x.n, -1),
     '<button class="btn" onclick="save()">' +
@@ -150,11 +200,13 @@ ${(mix ? ["a", "half"] : ["a"]).map((k, j) => `<label for="${k}">${mix ? (j ? "S
       "</button>",
     reset,
   );
-  if (t.desc) pizzaView.mount();
+  if (t.pizza) pizzaView.mount();
+  bind22();
   q("#note").value = x.note;
   q("#note").oninput = (e) => (x.note = e.target.value);
 }
 function save() {
+  if (items[current.a].custom && !current.parts.length) return;
   if (edit < 0) cart.push(current);
   else cart[edit] = current;
   basket();
@@ -163,9 +215,9 @@ function save() {
 }
 function nameOf(x) {
   return (
-    (items[x.a].desc ? (x.size === "g" ? "Grande" : "Broto") + " · " : "") +
-    items[x.a].name +
-    (x.half !== null ? " / " + items[x.half].name : "")
+    (items[x.a].pizza ? (x.size === "g" ? "Grande" : "Broto") + " · " : "") +
+    flavorLabel(x, "a") +
+    (x.half !== null ? " / " + flavorLabel(x, "half") : "")
   );
 }
 function basket(reset = true) {

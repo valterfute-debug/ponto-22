@@ -14,7 +14,9 @@ Vitrine interativa da Ponto 22 em Itapira, SP. Escolha um sabor, gire a pizza em
 
 ## Experiência
 
-- **Cardápio** com busca por sabor ou ingrediente e filtros para salgadas, doces e bebidas.
+- **Cardápio** com 35 sabores de pizza, 29 bebidas, favoritos locais, busca e ordenação por preço ou nome.
+- **Monte sua Pizza** com uma a cinco escolhas entre 18 ingredientes. A seleção atualiza a cobertura ilustrativa. Os sabores prontos têm adicionais de acordo com o tamanho e o produto.
+- **Fonte** · [Agilizaê](https://ponto22.agilizae.com.br/home), consulta de 22/12/2026. O catálogo é uma fotografia da oferta e não sincroniza estoque automaticamente.
 - **Montador** com tamanhos grande e broto, giro por toque ou mouse e alternativa 2D quando o WebGL está indisponível.
 - **Carrinho** com edição de quantidade, observações, cálculo do subtotal e cópia da lista.
 - **Checkout demonstrativo** com entrega ou retirada, revisão, Pix simulado e acompanhamento das etapas.
@@ -39,6 +41,7 @@ Abra [localhost:8000](http://127.0.0.1:8000/). As dependências de testes são o
 | [css](css/) | Layout, identidade visual, loja e montador |
 | [js/inicio.js](js/inicio.js) e [js/imagens.js](js/imagens.js) | Carrossel, atalhos e referências das fotos |
 | [js/cardapio.js](js/cardapio.js) | Sabores, ingredientes e preços em centavos |
+| [js/escolhas.js](js/escolhas.js) | Favoritos, ingredientes e adicionais |
 | [js/loja.js](js/loja.js) | Busca, personalização, regras de preço e carrinho |
 | [js/pizza-3d.js](js/pizza-3d.js) | Massa, cobertura ilustrativa, câmera e gestos |
 | [js/checkout.js](js/checkout.js) | Validação dos campos, taxa e simulação do pedido |

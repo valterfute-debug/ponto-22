@@ -12,6 +12,7 @@ source .venv/bin/activate
 python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
 python tests/test_site.py
+python tests/test_catalogo.py
 ```
 
 No PowerShell, use `.\.venv\Scripts\Activate.ps1` para ativar o ambiente. A variável opcional `CHROME_BIN` indica o executável de um Chromium já instalado. Defina `SITE_URL` para testar a versão hospedada em vez do arquivo local.
@@ -24,7 +25,9 @@ O [teste de navegador](../tests/test_site.py) usa um contexto isolado por largur
 | 390 | Retirada e controles por toque emulados |
 | 768 e 1366 | Entrega com endereço de teste |
 
-O teste também verifica carregamento de imagens, erros de página e rolagem horizontal. Antes de publicar, confira visualmente a pizza, o enquadramento das fotos e a navegação por teclado.
+O [teste de catálogo](../tests/test_catalogo.py) valida os limites de ingredientes, favoritos, adicionais, valores por metade e gin em duas larguras. Atualize os valores de referência quando o cardápio mudar.
+
+O teste de navegação também verifica carregamento de imagens, erros de página e rolagem horizontal. Antes de publicar, confira visualmente a pizza, o enquadramento das fotos e a navegação por teclado.
 
 ## Atualizar o GitHub Pages
 

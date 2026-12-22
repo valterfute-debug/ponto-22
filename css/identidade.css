@@ -508,3 +508,237 @@ dialog.studio,
     font-size: 14px;
   }
 }
+#custom22 {
+  margin: 28px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(110deg, #161616 68%, #332a16);
+  color: white;
+  width: 100%;
+  padding: 22px 26px;
+  text-align: left;
+  border-left: 7px solid var(--gold);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+#custom22:before {
+  content: "";
+  position: absolute;
+  background: linear-gradient(105deg, transparent, #ffdc8033, transparent);
+  inset: 0;
+  transform: translateX(-100%);
+  transition: transform 0.7s;
+}
+#custom22:hover:before {
+  transform: translateX(100%);
+}
+#custom22 strong {
+  font: 32px Track;
+  display: block;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--gold);
+}
+#custom22 span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+#custom22 b {
+  font: 26px Track;
+  color: var(--gold);
+  white-space: nowrap;
+}
+#filters {
+  gap: 7px;
+}
+#filters button {
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.meta22,
+.options22 label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meta22 {
+  font-size: 14px;
+  color: #63584c;
+  margin: 20px 0 5px;
+}
+.meta22 select {
+  font: inherit;
+  padding: 9px;
+  border: 1px solid #bab6ab;
+  border-radius: 5px;
+  background: transparent;
+  color: #27221b;
+}
+.choice22 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-bottom: 1px solid #bab6ab;
+  animation: arrival 0.36s var(--delay) backwards;
+}
+.choice22 .food {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  align-self: stretch;
+}
+.choice22 .food span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.choice22 .food b {
+  line-height: 1.65;
+  font-size: 14px;
+}
+.star22 {
+  font: 30px Arial;
+  min-width: 42px;
+  height: 44px;
+  color: #7b685d;
+}
+.star22[aria-pressed="true"] {
+  color: #c52d1a;
+  animation: pulse22 0.33s;
+}
+@keyframes arrival {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@keyframes pulse22 {
+  50% {
+    transform: scale(1.35) rotate(-10deg);
+  }
+}
+.options22 {
+  margin: 14px 0;
+  border: 1px solid #d3c8b5;
+  padding: 12px;
+  border-radius: 8px;
+}
+.options22 summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #912411;
+}
+.options22 label {
+  margin: 4px 0;
+  font-weight: normal;
+  justify-content: flex-start;
+  min-height: 38px;
+  font-size: 14px;
+}
+.options22 input[type="checkbox"] {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #b42119;
+}
+.options22 label b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.builder22 strong {
+  font: 24px Track;
+  text-transform: uppercase;
+}
+.builder22 p {
+  margin: 8px 0 14px;
+  color: #952718;
+  font-weight: bold;
+}
+.chips22 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chips22 button,
+#undo22 {
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 9px 11px;
+  min-height: 40px;
+  border: 1px solid #c9bca9;
+}
+.chips22 button[aria-pressed="true"] {
+  background: var(--gold);
+  color: black;
+  opacity: 1;
+  animation: pulse22 0.24s;
+}
+#undo22 {
+  margin-top: 10px;
+  border: none;
+  text-decoration: underline;
+}
+.studio .settings22 {
+  min-width: 0;
+}
+.entry .line b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  #custom22 {
+    padding: 16px 12px;
+  }
+  #custom22 strong {
+    font-size: 23px;
+  }
+  #custom22 b {
+    font-size: 19px;
+  }
+  #custom22 span {
+    font-size: 12px;
+  }
+  .choice22 {
+    gap: 0;
+  }
+  .choice22 .food i {
+    width: 34px;
+    line-height: 34px;
+  }
+  .options22 label {
+    font-size: 13px;
+  }
+  .meta22 select {
+    max-width: 65%;
+  }
+  .builder22 strong {
+    font-size: 20px;
+  }
+  .star22 {
+    font-size: 25px;
+  }
+}
+
+#bottom .btn:disabled {
+  cursor: not-allowed;
+  background: #e4ded1;
+  color: #655e51;
+}
+.options22[open] label {
+  animation: arrival 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice22,
+  .star22,
+  .chips22 button,
+  .options22[open] label {
+    animation: none !important;
+  }
+}

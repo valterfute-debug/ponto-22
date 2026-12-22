@@ -4,18 +4,12 @@
 
 ## Atualizar o cardápio
 
-Edite [js/cardapio.js](../js/cardapio.js). Uma pizza ocupa uma linha com nome, preço da grande, preço da broto e descrição, separados por barras verticais.
+A referência é o [Agilizaê da Ponto 22](https://ponto22.agilizae.com.br/home). Em 22/12/2026, foram conferidas 98 ofertas, contando separadamente 34 grandes, 34 brotos, uma montagem personalizada e 29 bebidas. Há 35 sabores distintos. A loja indicava falta de comunicação durante a consulta. Confira preços e disponibilidade antes de cada publicação.
 
-```text
-Calabresa|6600|4330|Calabresa, muçarela, cebola e orégano
-```
-
-Os valores são inteiros em centavos. Nesse exemplo, a grande custa R$ 66,00 e a broto R$ 43,30. Zero desabilita um tamanho. Bebidas têm apenas nome e preço.
-
-1. Confira os valores e a disponibilidade com a loja. Se alterar uma oferta em destaque, revise também os atalhos em [index.html](../index.html).
-2. Preserve a ordem das linhas existentes. A posição define o identificador do item, usado pelos atalhos, pelo carrinho salvo e pelas coberturas. Os doces começam no índice 25 e bebidas são identificadas pela ausência de descrição.
-3. Para incluir ou reordenar itens, revise a classificação, os índices nos scripts, os testes e a compatibilidade dos carrinhos existentes. Confira também as palavras de ingredientes reconhecidas pela função `sauce` em [pizza-3d.js](../js/pizza-3d.js).
-4. Teste a busca com e sem acentos, os dois tamanhos e o total do carrinho.
+1. Edite [cardapio.js](../js/cardapio.js). Os campos `g` e `b` guardam centavos para grande e broto. Zero desativa o tamanho. Bebidas usam apenas `g`. As descrições por tamanho ficam em `desc` e `bDesc`.
+2. Preserve os índices de produtos e adicionais. O carrinho e os favoritos locais dependem dessas posições. Para novos produtos, revise também os atalhos em [index.html](../index.html), os filtros em [loja.js](../js/loja.js) e as contagens nos testes. Mantenha a montagem personalizada na última posição ou atualize `customId`.
+3. Confira os preços em `paid22` e os tamanhos que habilitam cada conjunto de adicionais. O simulador calcula metade do adicional para cada metade, conforme o indicador de cobrança proporcional no catálogo. O grupo de montagem personalizada usa `ingredients22` e admite repetições até cinco escolhas.
+4. Teste a busca com e sem acentos, as opções por tamanho, o preço do carrinho e a retenção dos favoritos na chave `favoritos22`.
 
 ## Regras da demonstração
 

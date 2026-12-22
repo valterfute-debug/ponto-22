@@ -29,10 +29,15 @@ const pizzaView = (() => {
   }
   function sauce(id, side) {
     const item = items[id],
-      desc = norm(item.desc),
+      desc = norm(
+        [
+          item.custom ? "" : current.size === "b" ? item.bDesc : item.desc,
+          ...toppingNames(current, side === 1 ? "half" : "a"),
+        ].join(" "),
+      ).replaceAll("peperoni", "pepperoni"),
       sweet = item.cat === "Doces",
       milk = id === 25 || id === 26 || (id === 31 && side === 1);
-    seed = 125 + id;
+    seed = 125 + id + (item.custom ? current.parts.length : 0);
     ctx.save();
     ctx.beginPath();
     ctx.arc(0, 0, 451, 0, tau);
@@ -137,6 +142,9 @@ const pizzaView = (() => {
       ["milho", "#ffcb03", 140, 10, 8],
       ["ervilha", "#659420", 80, 9, 9],
       ["palmito", "#fff5c8", 33, 22, 20],
+      ["provolone", "#fff7c3", 95, 23, 7],
+      ["mucarela", "#fff6d7", 120, 21, 4],
+      ["crispy", "#ab5511", 70, 18, 4],
       ["alho", "#b06512", 240, 8, 4],
       ["parmesao", "#fff8d5", 175, 17, 4],
       ["pimenta", "#b70d00", 48, 15, 5],
@@ -208,6 +216,7 @@ const pizzaView = (() => {
         ),
       );
     ctx.shadowBlur = ctx.shadowOffsetY = 0;
+    if (item.custom && !has("oregano")) return;
     if (!sweet || id === 27 || id === 25)
       scatter(id === 27 ? 3000 : 610, 426, () =>
         dot(
@@ -319,10 +328,18 @@ const pizzaView = (() => {
         ")";
     }
   }
+  let flight;
   function mount() {
+    cancelAnimationFrame(flight);
     const box = q("#oven");
     if (!box) return;
-    const key = [current.a, current.half, current.size].join(":");
+    const key = JSON.stringify([
+      current.a,
+      current.half,
+      current.size,
+      current.parts,
+      current.extra,
+    ]);
     if (last !== key) {
       paint(current.a, current.half);
       last = key;
@@ -365,6 +382,7 @@ const pizzaView = (() => {
     render();
     let start = null;
     el.onpointerdown = (e) => {
+      cancelAnimationFrame(flight);
       el.setPointerCapture(e.pointerId);
       start = [e.clientX, e.clientY, turn, tilt];
     };
@@ -378,15 +396,30 @@ const pizzaView = (() => {
       render();
     };
     el.onlostpointercapture = () => (start = null);
-    q("#rotate22").onclick = () => {
-      turn += Math.PI / 4;
-      render();
-    };
-    q("#angle22").onclick = () => {
-      tilt = tilt > 0.3 ? 0.16 : 0.72;
-      turn = 0;
-      render();
-    };
+    function glide(endTurn, endTilt) {
+      cancelAnimationFrame(flight);
+      const origin = performance.now(),
+        beginTurn = turn,
+        beginTilt = tilt;
+      function draw(now) {
+        if (!box.isConnected || !dialog.open) return;
+        const t = reduced.matches
+          ? 1
+          : Math.min(1, Math.max(0, (now - origin) / 460));
+        const easing = 1 - (1 - t) ** 3;
+        turn = beginTurn + (endTurn - beginTurn) * easing;
+        tilt = beginTilt + (endTilt - beginTilt) * easing;
+        render();
+        if (t < 1) flight = requestAnimationFrame(draw);
+      }
+      flight = requestAnimationFrame(draw);
+    }
+    q("#rotate22").onclick = () => glide(turn + Math.PI / 4, tilt);
+    q("#angle22").onclick = () =>
+      glide(
+        turn - Math.atan2(Math.sin(turn), Math.cos(turn)),
+        tilt > 0.3 ? 0.16 : 0.72,
+      );
     if (!reduced.matches)
       el.animate(
         [
